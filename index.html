@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智科产业班元旦晚会邀请函 - 崔院长</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      font-family: "Microsoft YaHei", sans-serif;
+      cursor: pointer;
+    }
+    .invite-book {
+      position: relative;
+      width: 500px;
+      height: 600px;
+      perspective: 1500px;
+    }
+    .invite-page {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      padding: 3rem 2rem;
+      backface-visibility: hidden;
+      transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+    .page-front { z-index: 2; }
+    .page-back { 
+      z-index: 1; 
+      transform: rotateY(180deg); 
+    }
+    .invite-book.flipped .page-front { transform: rotateY(-180deg); }
+    .invite-book.flipped .page-back { transform: rotateY(0); }
+
+    /* 文字样式 */
+    .front-title { color: #0066cc; font-size: 2rem; margin-bottom: 2rem; }
+    .front-text { color: #333; font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem; }
+    .front-tip { color: #666; font-size: 0.9rem; margin-top: 2rem; }
+
+    .back-title { color: #0066cc; font-size: 1.8rem; margin-bottom: 2rem; }
+    .back-guest { color: #e63946; font-size: 1.5rem; font-weight: bold; margin-bottom: 2rem; }
+    .back-details p { color: #333; font-size: 1.1rem; margin: 1rem 0; }
+    .countdown {
+      margin: 2rem 0;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      color: #0066cc;
+    }
+    .countdown-item {
+      background: #e8f4ff;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      min-width: 60px;
+    }
+    .countdown-num { font-size: 1.5rem; font-weight: bold; }
+    .countdown-text { font-size: 0.8rem; }
+    .host { margin-top: 2rem; color: #666; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="invite-book" id="inviteBook">
+    <!-- 第一页 -->
+    <div class="invite-page page-front">
+      <h2 class="front-title">数智领航 青春激荡</h2>
+      <p class="front-text">我们智科产业班正以蓬勃朝气迎接未来曙光。</p >
+      <p class="front-text">值此岁末迎新，我们诚挚邀请您莅临现场观礼。</p >
+      <p class="front-text">科技闪耀，静候光临。让我们齐聚一堂，分享过去一年的探索与收获，展望新岁的梦想与突破，共同见证属于青春与创新的璀璨之夜。</p >
+      <p class="front-tip">点击页面翻页查看详情</p >
+    </div>
+
+    <!-- 第二页 -->
+    <div class="invite-page page-back">
+      <h2 class="back-title">智科产业班元旦晚会</h2>
+      <div class="back-guest">尊敬的 崔院长</div>
+      <div class="back-details">
+        <p>⏰ 时间：2025-12-29 19:00</p >
+        <p>📍 地点：长江大学西校区农科大楼1056会议室</p >
+        <p>✨ 主题：数智领航 青春激荡</p >
+      </div>
+      <div class="countdown">
+        <div class="countdown-item">
+          <div class="countdown-num" id="days">00</div>
+          <div class="countdown-text">天</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-num" id="hours">00</div>
+          <div class="countdown-text">时</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-num" id="minutes">00</div>
+          <div class="countdown-text">分</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-num" id="seconds">00</div>
+          <div class="countdown-text">秒</div>
+        </div>
+      </div>
+      <div class="host">长江大学智科产业班 全体师生 诚挚邀请</div>
+    </div>
+  </div>
+
+  <audio src="https://cdn.freesound.org/previews/518/518853_10226511-lq.mp3" autoplay loop controls style="display:none;">
+    你的浏览器不支持音频播放
+  
+
+  <script>
+    // 翻页功能
+    const inviteBook = document.getElementById('inviteBook');
+    inviteBook.addEventListener('click', () => {
+      inviteBook.classList.toggle('flipped');
+    });
+
+    // 倒计时功能
+    function updateCountdown() {
+      const targetDate = new Date('2025-12-29 19:00:00').getTime();
+      const now = new Date().getTime();
+      const gap = targetDate - now;
+
+      const days = Math.floor(gap / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((gap % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((gap % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((gap % (1000 * 60)) / 1000);
+
+      document.getElementById('days').innerText = days.toString().padStart(2, '0');
+      document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+      document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+      document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+
+      if (gap < 0) {
+        clearInterval(timer);
+        document.querySelector('.countdown').innerHTML = '<p style="color:#333;">晚会正在进行中！</p >';
+      }
+    }
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+
+    // GSAP入场动画
+    gsap.from('.invite-book', { scale: 0.8, opacity: 0, duration: 1, ease: "power3.out" });
+  </script>
+</body>
+</html>
